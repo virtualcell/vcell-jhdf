@@ -24,6 +24,19 @@ Two pieces, deliberately kept as separate branches so the first can be reviewed 
 - **`feature/streaming-chunk-writing`** — the above, plus a `StreamingDataset` the application
   pushes chunks into as data arrives. This is what VCell actually uses.
 
+## What this is based on, exactly
+
+`34e8c90a`, upstream master as of 2026-08-17. That is **not** the `v0.13.0` release: it is 34 commits
+past it, because a contribution should be built on master rather than on a tag.
+
+`build.gradle` there still declares `version = '0.13.0'` — upstream does not bump it after a release —
+which is where the tag name comes from. So read `0.13.0-VCELL-1` as *"the 0.13.0 line, plus unreleased
+upstream master, plus VCell's changes"*, not as *"the 0.13.0 release plus VCell's changes"*.
+
+Those 34 commits are 13 dependency bumps, their merges, and one functional upstream change,
+**"Add flat slice dataset access"**. VCell ships that too. If a release appears containing #865, this
+fork should be retired rather than re-tagged.
+
 ## What VCell consumes
 
 The tag, never a branch:
